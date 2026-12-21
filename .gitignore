@@ -1,0 +1,9 @@
+.venv
+data
+__pycache__/
+*.pyc
+results/*.jpg
+.DS_Store
+*.pkl
+data 2/
+.venv 2/

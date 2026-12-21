@@ -1,0 +1,206 @@
+[
+  {
+    "tolerance": 2,
+    "min_threshold": 16,
+    "min_area": 40,
+    "plain": {
+      "precision": 0.9703703703703703,
+      "recall": 0.9825,
+      "f1": 0.9763975155279503,
+      "class_accuracy": 0.9821882951653944
+    },
+    "rotated": {
+      "precision": 0.8484848484848485,
+      "recall": 0.98,
+      "f1": 0.9095127610208816,
+      "class_accuracy": 0.9795918367346939
+    }
+  },
+  {
+    "tolerance": 2,
+    "min_threshold": 16,
+    "min_area": 60,
+    "plain": {
+      "precision": 0.9744897959183674,
+      "recall": 0.955,
+      "f1": 0.9646464646464646,
+      "class_accuracy": 0.981675392670157
+    },
+    "rotated": {
+      "precision": 0.8600451467268623,
+      "recall": 0.9525,
+      "f1": 0.903914590747331,
+      "class_accuracy": 0.979002624671916
+    }
+  },
+  {
+    "tolerance": 2,
+    "min_threshold": 20,
+    "min_area": 40,
+    "plain": {
+      "precision": 0.9696202531645569,
+      "recall": 0.9575,
+      "f1": 0.9635220125786164,
+      "class_accuracy": 0.9817232375979112
+    },
+    "rotated": {
+      "precision": 0.8687782805429864,
+      "recall": 0.96,
+      "f1": 0.9121140142517815,
+      "class_accuracy": 0.9791666666666666
+    }
+  },
+  {
+    "tolerance": 2,
+    "min_threshold": 20,
+    "min_area": 60,
+    "plain": {
+      "precision": 0.9766233766233766,
+      "recall": 0.94,
+      "f1": 0.9579617834394905,
+      "class_accuracy": 0.9813829787234043
+    },
+    "rotated": {
+      "precision": 0.8779342723004695,
+      "recall": 0.935,
+      "f1": 0.9055690072639225,
+      "class_accuracy": 0.9812834224598931
+    }
+  },
+  {
+    "tolerance": 2,
+    "min_threshold": 24,
+    "min_area": 40,
+    "plain": {
+      "precision": 0.9692307692307692,
+      "recall": 0.945,
+      "f1": 0.9569620253164557,
+      "class_accuracy": 0.9814814814814815
+    },
+    "rotated": {
+      "precision": 0.8917647058823529,
+      "recall": 0.9475,
+      "f1": 0.9187878787878787,
+      "class_accuracy": 0.978891820580475
+    }
+  },
+  {
+    "tolerance": 2,
+    "min_threshold": 24,
+    "min_area": 60,
+    "plain": {
+      "precision": 0.9758713136729222,
+      "recall": 0.91,
+      "f1": 0.941785252263907,
+      "class_accuracy": 0.9807692307692307
+    },
+    "rotated": {
+      "precision": 0.9122807017543859,
+      "recall": 0.91,
+      "f1": 0.9111389236545683,
+      "class_accuracy": 0.9807692307692307
+    }
+  },
+  {
+    "tolerance": 3,
+    "min_threshold": 16,
+    "min_area": 40,
+    "plain": {
+      "precision": 0.987012987012987,
+      "recall": 0.95,
+      "f1": 0.9681528662420381,
+      "class_accuracy": 0.9815789473684211
+    },
+    "rotated": {
+      "precision": 0.9548872180451128,
+      "recall": 0.9525,
+      "f1": 0.9536921151439299,
+      "class_accuracy": 0.979002624671916
+    }
+  },
+  {
+    "tolerance": 3,
+    "min_threshold": 16,
+    "min_area": 60,
+    "plain": {
+      "precision": 0.9865229110512129,
+      "recall": 0.915,
+      "f1": 0.9494163424124513,
+      "class_accuracy": 0.9808743169398907
+    },
+    "rotated": {
+      "precision": 0.9659685863874345,
+      "recall": 0.9225,
+      "f1": 0.9437340153452685,
+      "class_accuracy": 0.981029810298103
+    }
+  },
+  {
+    "tolerance": 3,
+    "min_threshold": 20,
+    "min_area": 40,
+    "plain": {
+      "precision": 0.9868421052631579,
+      "recall": 0.9375,
+      "f1": 0.9615384615384615,
+      "class_accuracy": 0.9813333333333333
+    },
+    "rotated": {
+      "precision": 0.9641025641025641,
+      "recall": 0.94,
+      "f1": 0.9518987341772152,
+      "class_accuracy": 0.9787234042553191
+    }
+  },
+  {
+    "tolerance": 3,
+    "min_threshold": 20,
+    "min_area": 60,
+    "plain": {
+      "precision": 0.989100817438692,
+      "recall": 0.9075,
+      "f1": 0.9465449804432855,
+      "class_accuracy": 0.9807162534435262
+    },
+    "rotated": {
+      "precision": 0.968,
+      "recall": 0.9075,
+      "f1": 0.936774193548387,
+      "class_accuracy": 0.9807162534435262
+    }
+  },
+  {
+    "tolerance": 3,
+    "min_threshold": 24,
+    "min_area": 40,
+    "plain": {
+      "precision": 0.9891304347826086,
+      "recall": 0.91,
+      "f1": 0.9479166666666667,
+      "class_accuracy": 0.9807692307692307
+    },
+    "rotated": {
+      "precision": 0.9658792650918635,
+      "recall": 0.92,
+      "f1": 0.942381562099872,
+      "class_accuracy": 0.9809782608695652
+    }
+  },
+  {
+    "tolerance": 3,
+    "min_threshold": 24,
+    "min_area": 60,
+    "plain": {
+      "precision": 0.9917127071823204,
+      "recall": 0.8975,
+      "f1": 0.942257217847769,
+      "class_accuracy": 0.9805013927576601
+    },
+    "rotated": {
+      "precision": 0.9702702702702702,
+      "recall": 0.8975,
+      "f1": 0.9324675324675323,
+      "class_accuracy": 0.9805013927576601
+    }
+  }
+]

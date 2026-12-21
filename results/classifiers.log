@@ -1,0 +1,7 @@
+Kural tabanlı    test doğruluk=0.9860 makro-F1=0.9861
+SVM (RBF)        test doğruluk=0.9787 makro-F1=0.9788
+Random Forest    test doğruluk=0.9831 makro-F1=0.9832
+Kural tabanlı    kart-dışı ort.=0.9864 en düşük=0.9656
+SVM (RBF)        kart-dışı ort.=0.9811 en düşük=0.9519
+Random Forest    kart-dışı ort.=0.9868 en düşük=0.9623
+{'touch_components': 0.1714, 'split_components': 0.1294, 'pad_frac': 0.1166, 'aspect': 0.1025, 'circularity': 0.0971, 'signed_diff': 0.0709, 'touch_ratio': 0.0591, 'dist_copper': 0.0582, 'copper_frac': 0.0511, 'perimeter': 0.0464, 'extent': 0.0408, 'area': 0.0294, 'abs_diff': 0.015, 'solidity': 0.0121}

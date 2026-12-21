@@ -1,0 +1,9 @@
+Önerilen (Gaussian, Otsu, tolerans 3)    P=0.979 R=0.950 F1=0.964 sınıf=0.983
+Medyan filtre                            P=0.981 R=0.952 F1=0.966 sınıf=0.983
+Filtresiz                                P=0.982 R=0.951 F1=0.966 sınıf=0.983
+Sabit eşik = 16                          P=0.978 R=0.950 F1=0.964 sınıf=0.983
+Sabit eşik = 40                          P=0.978 R=0.666 F1=0.793 sınıf=0.991
+Adaptif eşik                             P=0.979 R=0.950 F1=0.964 sınıf=0.983
+Gri tonlama farkı                        P=0.984 R=0.917 F1=0.949 sınıf=0.988
+Morfolojisiz                             P=0.973 R=0.955 F1=0.964 sınıf=0.984
+Toleranssız düz fark                     P=0.785 R=0.995 F1=0.878 sınıf=0.982
