@@ -97,8 +97,11 @@ with st.sidebar:
         boards = sorted({i[1] for i in index})
         board = st.selectbox("Kart modeli", boards, index=boards.index("09") if "09" in boards else 0)
         cls = st.selectbox("Kusur türü", CLASSES, format_func=CLASSES_TR.get, index=CLASSES.index("short"))
-        rows = [i for i in index if i[1] == board and i[2] == cls]
-        pick = st.selectbox("Görüntü", rows, format_func=lambda r: "Görüntü " + r[0].rsplit("_", 1)[1])
+        rows = {i[0]: i for i in index if i[1] == board and i[2] == cls}
+        name = st.selectbox("Görüntü", list(rows), key=f"goruntu_{board}_{cls}",
+                            format_func=lambda n: "Görüntü " + n.rsplit("_", 1)[1])
+        pick = rows[name]
+        st.caption("Veri setinde her görüntüde tek türde kusur vardır; farklı bir türü görmek için kusur türünü değiştirin.")
         rotated = st.toggle("Döndürülmüş hâlini kullan", value=True,
                             help="Veri setindeki ±10° döndürülmüş kopya. Hizalama adımını görmek için idealdir.")
         test_bytes = read(pick[4] if rotated else pick[3])
