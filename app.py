@@ -14,6 +14,7 @@ import streamlit as st
 
 from pcb.classify import BoardModel
 from pcb.dataset import CLASSES, CLASSES_TR, DEFAULT_ROOT, load_samples
+from pcb.mixed import make_mixed
 from pcb.pipeline import COLORS, draw, inspect, padded
 
 st.set_page_config(page_title="PCB Kusur Tespiti", page_icon="🔬", layout="wide")
@@ -70,6 +71,19 @@ def dataset_index():
             for s in load_samples()]
 
 
+@st.cache_data(max_entries=10, show_spinner=False)
+def mixed_example(board: str):
+    samples = load_samples(boards=[board])
+    reference = cv2.imread(samples[0].reference_path)
+    image, placed = make_mixed(samples, reference)
+    ok, png = cv2.imencode(".png", image)
+    return png.tobytes(), samples[0].reference_path, len(placed)
+
+
+EMOJI = {"missing_hole": "🟥", "mouse_bite": "🟧", "open_circuit": "🟨", "short": "🟪", "spur": "🟦",
+         "spurious_copper": "⬜"}
+
+
 def decode(data):
     return cv2.imdecode(np.frombuffer(data, np.uint8), cv2.IMREAD_COLOR)
 
@@ -91,8 +105,8 @@ test_bytes = ref_bytes = expected = None
 
 with st.sidebar:
     st.subheader("Kontrol edilecek kart")
-    source = st.radio("Kaynak", ["Veri setinden örnek", "Kendi görselim"], label_visibility="collapsed",
-                      index=0 if index else 1)
+    source = st.radio("Kaynak", ["Veri setinden örnek", "Tüm kusur türleri bir arada", "Kendi görselim"],
+                      label_visibility="collapsed", index=0 if index else 2)
     if source == "Veri setinden örnek" and index:
         boards = sorted({i[1] for i in index})
         cls = st.radio("1) Hangi kusuru görmek istiyorsunuz?", CLASSES, format_func=CLASSES_TR.get,
@@ -108,6 +122,16 @@ with st.sidebar:
         test_bytes = read(pick[4] if rotated else pick[3])
         ref_bytes = read(pick[5])
         expected = (pick[2], pick[6])
+    elif source == "Tüm kusur türleri bir arada" and index:
+        boards = sorted({i[1] for i in index})
+        board = st.selectbox("Kart modeli", boards, index=boards.index("10") if "10" in boards else 0)
+        with st.spinner("Karma örnek hazırlanıyor..."):
+            test_bytes, ref_path, n_placed = mixed_example(board)
+        ref_bytes = read(ref_path)
+        expected = (None, n_placed)
+        st.caption("Veri setinde her fotoğrafta tek tür kusur vardır. Bu seçenek, aynı kartın farklı "
+                   "fotoğraflarındaki kusurları (her türden ikişer) tek bir kart görüntüsünde birleştirir. "
+                   "Yalnızca gösterim içindir; ölçümlerde kullanılmamıştır.")
     else:
         test_file = st.file_uploader("Kontrol edilecek kart", type=["jpg", "jpeg", "png"])
         ref_file = st.file_uploader("Kusursuz referans kart", type=["jpg", "jpeg", "png"])
@@ -145,7 +169,8 @@ else:
 c1, c2, c3, c4 = st.columns(4)
 c1.metric("Bulunan kusur", len(regions))
 if expected:
-    c2.metric("Etikette", expected[1], help=f"Veri seti etiketi: {CLASSES_TR[expected[0]]}")
+    c2.metric("Etikette", expected[1], help=(f"Veri seti etiketi: {CLASSES_TR[expected[0]]}" if expected[0]
+                                              else "Görüntüye yerleştirilen etiketli kusur sayısı"))
 else:
     c2.metric("En sık", CLASSES_TR[counts.most_common(1)[0][0]] if regions else "Yok")
 c3.metric("Eşleşme", f"{result.inliers:,}".replace(",", "."),
@@ -156,11 +181,11 @@ st.write("")
 tab_result, tab_defects, tab_compare, tab_steps = st.tabs(["Sonuç", "Kusurlar", "Referansla karşılaştır", "Ara adımlar"])
 
 with tab_result:
-    chips = "".join(
-        f'<span class="chip {"" if counts[c] else "off"}"><span class="dot" style="background:{hex_color(c)}"></span>'
-        f'{CLASSES_TR[c]}{f" · {counts[c]}" if counts[c] else ""}</span>' for c in CLASSES)
-    st.html(f'<div class="chips">{chips}</div>')
-    annotated = draw(result.aligned, regions)
+    found = [c for c in CLASSES if counts[c]]
+    shown = st.pills("Görüntüde gösterilecek kusur türleri (tıklayarak açıp kapatın)", found, selection_mode="multi",
+                     default=found, format_func=lambda c: f"{EMOJI[c]} {CLASSES_TR[c]} · {counts[c]}",
+                     key="pills_" + "_".join(found)) if found else []
+    annotated = draw(result.aligned, [r for r in regions if r.label in (shown or [])])
     st.image(rgb(annotated), width="stretch")
     ok, png = cv2.imencode(".png", annotated)
     if ok:
