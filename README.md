@@ -77,7 +77,7 @@ Hizalama → Parlaklık eşitleme → Toleranslı fark → Eşikleme + morfoloji
 
 ### 1. Hizalama
 
-ORB öznitelikleri eşleştirilir (Lowe oran testi 0,75), RANSAC ile homografi hesaplanır, ardından ECC ile piksel altı ince ayar yapılır. Düz görüntüler bile referansla piksel düzeyinde hizalı değildir; hizalama kapatılınca kesinlik 0,98'den yaklaşık 0,86'ya düşer.
+ORB öznitelikleri eşleştirilir (Lowe oran testi 0,75), RANSAC ile homografi hesaplanır, ardından ECC ile piksel altı ince ayar yapılır. Düz görüntüler bile referansla piksel düzeyinde hizalı değildir; hizalama kapatılınca kesinlik 0,98'den 0,94'e düşer. Döndürülmüş görüntülerde ise hizalama olmadan karşılaştırma hiç yapılamaz.
 
 <img src="docs/images/orb_eslesme.jpg" alt="Döndürülmüş kart ile referans arasındaki ORB eşleşmeleri" width="900">
 
@@ -136,7 +136,7 @@ Bulunan bölgenin merkezi etiket kutusunun içine düşüyorsa tespit doğru say
 |---|---|---|---|---|---|---|
 | **Test** | 0,986 | 0,993 | **0,989** | %98,6 | 0,976 | 0,915 |
 | **Test, döndürülmüş** | 0,972 | 0,993 | **0,982** | %98,1 | 0,964 | 0,909 |
-| Geliştirme | 0,856 | 0,944 | 0,898 | | | |
+| Geliştirme | 0,856 | 0,944 | 0,898 | %98,6 | 0,885 | 0,770 |
 | Geliştirme, 1 çekim hariç | 0,979 | 0,946 | 0,962 | | | |
 
 Uçtan uca F1, kusurun hem yerinin hem türünün doğru olmasını ister. Geliştirme kartlarındaki 252 yanlış alarmın 220'si referansla örtüşmeyen tek bir çekimden (`04_spurious_copper_11`) gelir; bu görüntü atılmadı, iki rakam da verildi.
